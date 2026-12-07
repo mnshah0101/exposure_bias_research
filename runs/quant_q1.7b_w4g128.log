@@ -1,0 +1,48 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/311 [00:00<00:06, 49.52it/s]Loading weights:  32%|███▏      | 100/311 [00:00<00:00, 555.89it/s]Loading weights:  57%|█████▋    | 178/311 [00:00<00:00, 622.28it/s]Loading weights:  98%|█████████▊| 305/311 [00:00<00:00, 861.44it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 735.19it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2518423 > 131072). Running this sequence through the model will result in indexing errors
+layer 0 done 4.2s  rel_err(mean)=0.1343
+layer 1 done 3.0s  rel_err(mean)=0.1322
+layer 2 done 2.9s  rel_err(mean)=0.1348
+layer 3 done 3.0s  rel_err(mean)=0.1220
+layer 4 done 3.0s  rel_err(mean)=0.1209
+layer 5 done 3.0s  rel_err(mean)=0.1210
+layer 6 done 3.0s  rel_err(mean)=0.1223
+layer 7 done 2.9s  rel_err(mean)=0.1202
+layer 8 done 3.0s  rel_err(mean)=0.1199
+layer 9 done 3.0s  rel_err(mean)=0.1234
+layer 10 done 3.0s  rel_err(mean)=0.1243
+layer 11 done 3.0s  rel_err(mean)=0.1307
+layer 12 done 3.0s  rel_err(mean)=0.1243
+layer 13 done 3.0s  rel_err(mean)=0.1250
+layer 14 done 3.0s  rel_err(mean)=0.1246
+layer 15 done 3.0s  rel_err(mean)=0.1255
+layer 16 done 3.0s  rel_err(mean)=0.1300
+layer 17 done 2.9s  rel_err(mean)=0.1294
+layer 18 done 3.0s  rel_err(mean)=0.1290
+layer 19 done 3.0s  rel_err(mean)=0.1328
+layer 20 done 3.0s  rel_err(mean)=0.1340
+layer 21 done 3.0s  rel_err(mean)=0.1321
+layer 22 done 2.9s  rel_err(mean)=0.1284
+layer 23 done 3.0s  rel_err(mean)=0.1272
+layer 24 done 3.0s  rel_err(mean)=0.1285
+layer 25 done 3.0s  rel_err(mean)=0.1290
+layer 26 done 3.0s  rel_err(mean)=0.1278
+layer 27 done 2.9s  rel_err(mean)=0.1154
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.11s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.11s/it]
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "bits": 4,
+ "group": 128,
+ "method": "gptq",
+ "calib": "wikitext",
+ "nsamples": 128,
+ "seqlen": 2048,
+ "no_actorder": false,
+ "no_mse": false,
+ "out": "models/q1.7b_w4g128",
+ "weight_bytes": 1354745856.0,
+ "quant_seconds": 97.02022528648376,
+ "fp_bytes": 3441149952,
+ "mean_rel_err": 0.12675573749049585
+}

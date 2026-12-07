@@ -1,0 +1,20 @@
+{
+ "model": "models/q1.7b_w2g32_sg",
+ "data": "data/dev200mix.jsonl",
+ "out": "runs/D_q1.7b_dev200",
+ "n": 1,
+ "max_tokens": 8192,
+ "seed": 0,
+ "limit": null,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "2048,4096",
+ "lora": null,
+ "lora_rank": 64,
+ "gpu_mem": 0.15,
+ "shard": null,
+ "gen_seconds": 390.69937801361084,
+ "gen_tokens": 1226196,
+ "tok_per_s": 3138.464172208851
+}

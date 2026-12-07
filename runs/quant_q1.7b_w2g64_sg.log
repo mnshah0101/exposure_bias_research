@@ -1,0 +1,46 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/311 [00:00<00:05, 59.82it/s]Loading weights:  32%|███▏      | 100/311 [00:00<00:00, 559.44it/s]Loading weights:  68%|██████▊   | 210/311 [00:00<00:00, 764.44it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 750.12it/s]
+layer 0 done 7.4s  rel_err(mean)=0.5397
+layer 1 done 6.2s  rel_err(mean)=0.5135
+layer 2 done 6.4s  rel_err(mean)=0.5278
+layer 3 done 6.5s  rel_err(mean)=0.4920
+layer 4 done 6.4s  rel_err(mean)=0.4809
+layer 5 done 6.4s  rel_err(mean)=0.4781
+layer 6 done 6.4s  rel_err(mean)=0.4785
+layer 7 done 6.3s  rel_err(mean)=0.4700
+layer 8 done 6.3s  rel_err(mean)=0.4692
+layer 9 done 6.6s  rel_err(mean)=0.4714
+layer 10 done 6.7s  rel_err(mean)=0.4728
+layer 11 done 6.7s  rel_err(mean)=0.4834
+layer 12 done 6.2s  rel_err(mean)=0.4682
+layer 13 done 5.0s  rel_err(mean)=0.4660
+layer 14 done 4.9s  rel_err(mean)=0.4642
+layer 15 done 4.9s  rel_err(mean)=0.4628
+layer 16 done 4.9s  rel_err(mean)=0.4699
+layer 17 done 4.9s  rel_err(mean)=0.4692
+layer 18 done 4.9s  rel_err(mean)=0.4684
+layer 19 done 4.9s  rel_err(mean)=0.4747
+layer 20 done 4.9s  rel_err(mean)=0.4815
+layer 21 done 4.9s  rel_err(mean)=0.4865
+layer 22 done 4.8s  rel_err(mean)=0.4851
+layer 23 done 4.9s  rel_err(mean)=0.4855
+layer 24 done 4.9s  rel_err(mean)=0.4918
+layer 25 done 4.8s  rel_err(mean)=0.4973
+layer 26 done 4.9s  rel_err(mean)=0.4973
+layer 27 done 4.8s  rel_err(mean)=0.4449
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.25s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.25s/it]
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "bits": 2,
+ "group": 64,
+ "method": "gptq",
+ "calib": "selfgen:runs/C_fp1.7b_calib/gen.jsonl.gz",
+ "nsamples": 128,
+ "seqlen": 2048,
+ "no_actorder": false,
+ "no_mse": false,
+ "out": "models/q1.7b_w2g64_sg",
+ "weight_bytes": 1024444416.0,
+ "quant_seconds": 161.31147050857544,
+ "fp_bytes": 3441149952,
+ "mean_rel_err": 0.4818011738207875
+}

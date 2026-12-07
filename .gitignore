@@ -1,0 +1,16 @@
+.venv/
+.hf/
+models/
+__pycache__/
+*.pyc
+queue.lock
+runs/**/*.bak
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.bbl
+report/*.blg
+report/build.log
+.gpu_startup.lock

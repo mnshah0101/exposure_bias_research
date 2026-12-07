@@ -1,0 +1,16 @@
+{
+ "student_run": "runs/S_q1.7b_w3_train2k",
+ "teacher": "Qwen/Qwen3-1.7B",
+ "out": "runs/R5_w3_rescue_data",
+ "n": 2,
+ "max_new": 8192,
+ "min_prefix": 64,
+ "also_budget": 1,
+ "gpu_mem": 0.2,
+ "points": 369,
+ "cont": 738,
+ "correct": 363,
+ "kept": 326,
+ "n_loop": 117,
+ "n_budget": 252
+}

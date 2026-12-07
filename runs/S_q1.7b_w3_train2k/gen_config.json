@@ -1,0 +1,20 @@
+{
+ "model": "models/q1.7b_w3g128_sg",
+ "data": "data/train_mix4k.jsonl",
+ "out": "runs/S_q1.7b_w3_train2k",
+ "n": 1,
+ "max_tokens": 8192,
+ "seed": 0,
+ "limit": 2000,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "",
+ "lora": null,
+ "lora_rank": 64,
+ "gpu_mem": 0.15,
+ "shard": null,
+ "gen_seconds": 1913.783822774887,
+ "gen_tokens": 6646506,
+ "tok_per_s": 3472.965922746129
+}

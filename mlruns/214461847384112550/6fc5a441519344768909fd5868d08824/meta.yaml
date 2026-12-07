@@ -1,0 +1,14 @@
+artifact_uri: file:///home/moksh/moksh/work/q2r/mlruns/214461847384112550/6fc5a441519344768909fd5868d08824/artifacts
+end_time: 1796583019757
+entry_point_name: ''
+experiment_id: '214461847384112550'
+lifecycle_stage: active
+run_id: 6fc5a441519344768909fd5868d08824
+run_name: smoke_onpolicy
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796582974773
+status: 3
+tags: []
+user_id: moksh

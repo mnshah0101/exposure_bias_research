@@ -1,0 +1,20 @@
+{
+ "model": "Qwen/Qwen3-4B",
+ "data": "data/math500.jsonl",
+ "out": "runs/P2_fp4b_math500",
+ "n": 3,
+ "max_tokens": 32768,
+ "seed": 0,
+ "limit": null,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "0,256,1024,2048,4096,8192,16384",
+ "lora": null,
+ "lora_rank": 64,
+ "gpu_mem": 0.15,
+ "shard": null,
+ "gen_seconds": 6225.091686487198,
+ "gen_tokens": 7983412,
+ "tok_per_s": 1282.456934301801
+}

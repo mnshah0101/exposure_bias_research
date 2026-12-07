@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/311 [00:00<00:07, 38.42it/s]Loading weights:  33%|███▎      | 103/311 [00:00<00:00, 570.55it/s]Loading weights:  65%|██████▌   | 203/311 [00:00<00:00, 755.39it/s]Loading weights:  94%|█████████▍| 292/311 [00:00<00:00, 801.45it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 722.72it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/moksh/moksh/work/q2r/src/quantize.py", line 248, in <module>
+    main()
+  File "/home/moksh/moksh/work/q2r/src/quantize.py", line 226, in main
+    _quant_main(a, AutoModelForCausalLM, AutoTokenizer)
+  File "/home/moksh/moksh/work/q2r/src/quantize.py", line 235, in _quant_main
+    stats = quantize_model(model, calib, a.bits, a.group, a.method, actorder=not a.no_actorder, mse=not a.no_mse)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moksh/moksh/work/q2r/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moksh/moksh/work/q2r/src/quantize.py", line 148, in quantize_model
+    for i in range(0, len(calib), bs):
+                      ^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()

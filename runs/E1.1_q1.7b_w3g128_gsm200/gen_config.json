@@ -1,0 +1,19 @@
+{
+ "model": "models/q1.7b_w3g128",
+ "data": "data/gsm8k_test200.jsonl",
+ "out": "runs/E1.1_q1.7b_w3g128_gsm200",
+ "n": 1,
+ "max_tokens": 16384,
+ "seed": 0,
+ "limit": null,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "1024,2048,4096,8192",
+ "lora": null,
+ "lora_rank": 64,
+ "gpu_mem": 0.2,
+ "gen_seconds": 766.7932729721069,
+ "gen_tokens": 952022,
+ "tok_per_s": 1241.562796071414
+}

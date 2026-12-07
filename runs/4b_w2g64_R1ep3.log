@@ -1,0 +1,14 @@
+examples {'total': 4000, 'kept': 3715} 3715
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   6%|▌         | 24/398 [00:00<00:01, 222.94it/s]Loading weights:  20%|█▉        | 79/398 [00:00<00:00, 393.51it/s]Loading weights:  34%|███▍      | 136/398 [00:00<00:00, 465.00it/s]Loading weights:  47%|████▋     | 188/398 [00:00<00:00, 469.58it/s]Loading weights:  61%|██████▏   | 244/398 [00:00<00:00, 478.12it/s]Loading weights:  73%|███████▎  | 292/398 [00:00<00:00, 476.28it/s]Loading weights:  86%|████████▋ | 344/398 [00:00<00:00, 480.97it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 474.67it/s]
+2026/12/07 17:12:57 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at /home/moksh/moksh/work/q2r/.venv/lib/python3.12/site-packages/mlflow/assistant/skills/mlflow-trace-instrumentation/SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/home/moksh/moksh/work/q2r/src/sft.py:174: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  acc[k] += float(out.get(k, 0))
+trainable params: 132,120,576 || all params: 4,154,588,672 || trainable%: 3.1801
+1 549 {'train/loss': 0.43, 'train/grad_norm': 0.7139, 'train/lr': 0.0, 'train/tokens': 54961, 'train/tok_per_s': 1204.6684}
+10 549 {'train/loss': 0.4204, 'train/grad_norm': 0.3328, 'train/lr': 0.0001, 'train/tokens': 595106, 'train/tok_per_s': 1515.5336}
+20 549 {'train/loss': 0.3242, 'train/grad_norm': 0.1481, 'train/lr': 0.0001, 'train/tokens': 1204961, 'train/tok_per_s': 1529.4824}
+30 549 {'train/loss': 0.3174, 'train/grad_norm': 0.17, 'train/lr': 0.0001, 'train/tokens': 1817424, 'train/tok_per_s': 1648.0254}
+40 549 {'train/loss': 0.3085, 'train/grad_norm': 0.1401, 'train/lr': 0.0001, 'train/tokens': 2428542, 'train/tok_per_s': 1683.0299}
+50 549 {'train/loss': 0.2559, 'train/grad_norm': 0.1279, 'train/lr': 0.0001, 'train/tokens': 3029682, 'train/tok_per_s': 1716.8942}

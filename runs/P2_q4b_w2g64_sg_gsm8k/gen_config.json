@@ -1,0 +1,20 @@
+{
+ "model": "models/q4b_w2g64_sg",
+ "data": "data/gsm8k_test.jsonl",
+ "out": "runs/P2_q4b_w2g64_sg_gsm8k",
+ "n": 1,
+ "max_tokens": 16384,
+ "seed": 0,
+ "limit": null,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "0,256,1024,2048,4096,8192",
+ "lora": null,
+ "lora_rank": 64,
+ "gpu_mem": 0.15,
+ "shard": null,
+ "gen_seconds": 3810.022102832794,
+ "gen_tokens": 5413472,
+ "tok_per_s": 1420.8505499154514
+}

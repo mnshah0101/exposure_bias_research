@@ -1,0 +1,13 @@
+{
+ "acc": 0.49,
+ "fire_rate": 0.4575,
+ "commit_rate": 0.2075,
+ "fp_rate": 0.25,
+ "mean_tok_q": 2826.2775,
+ "mean_tok_fp": 808.47,
+ "compute_GBtok_per_problem": 5817.45923384832,
+ "bytes_q": 1073989632.0,
+ "bytes_fp": 3441149952.0,
+ "acc_ci_lo": 0.4425,
+ "acc_ci_hi": 0.5375
+}

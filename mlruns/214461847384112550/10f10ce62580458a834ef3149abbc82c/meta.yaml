@@ -1,0 +1,14 @@
+artifact_uri: file:///home/moksh/moksh/work/q2r/mlruns/214461847384112550/10f10ce62580458a834ef3149abbc82c/artifacts
+end_time: 1796577190806
+entry_point_name: ''
+experiment_id: '214461847384112550'
+lifecycle_stage: active
+run_id: 10f10ce62580458a834ef3149abbc82c
+run_name: smoke_fkl
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796577151516
+status: 3
+tags: []
+user_id: moksh

@@ -1,0 +1,46 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/311 [00:00<00:05, 59.51it/s]Loading weights:  29%|██▉       | 90/311 [00:00<00:00, 516.91it/s]Loading weights:  54%|█████▍    | 169/311 [00:00<00:00, 640.92it/s]Loading weights:  79%|███████▉  | 245/311 [00:00<00:00, 686.85it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 633.83it/s]
+layer 0 done 7.7s  rel_err(mean)=0.5032
+layer 1 done 6.2s  rel_err(mean)=0.4793
+layer 2 done 6.2s  rel_err(mean)=0.4724
+layer 3 done 6.2s  rel_err(mean)=0.4590
+layer 4 done 6.2s  rel_err(mean)=0.4503
+layer 5 done 6.2s  rel_err(mean)=0.4482
+layer 6 done 6.2s  rel_err(mean)=0.4489
+layer 7 done 6.2s  rel_err(mean)=0.4412
+layer 8 done 6.3s  rel_err(mean)=0.4399
+layer 9 done 6.2s  rel_err(mean)=0.4419
+layer 10 done 6.2s  rel_err(mean)=0.4418
+layer 11 done 6.2s  rel_err(mean)=0.4510
+layer 12 done 6.2s  rel_err(mean)=0.4387
+layer 13 done 6.1s  rel_err(mean)=0.4358
+layer 14 done 6.1s  rel_err(mean)=0.4337
+layer 15 done 6.1s  rel_err(mean)=0.4322
+layer 16 done 6.2s  rel_err(mean)=0.4379
+layer 17 done 6.1s  rel_err(mean)=0.4389
+layer 18 done 6.1s  rel_err(mean)=0.4376
+layer 19 done 6.1s  rel_err(mean)=0.4428
+layer 20 done 6.1s  rel_err(mean)=0.4488
+layer 21 done 6.2s  rel_err(mean)=0.4530
+layer 22 done 6.1s  rel_err(mean)=0.4521
+layer 23 done 6.1s  rel_err(mean)=0.4509
+layer 24 done 6.2s  rel_err(mean)=0.4573
+layer 25 done 6.1s  rel_err(mean)=0.4631
+layer 26 done 6.2s  rel_err(mean)=0.4623
+layer 27 done 6.3s  rel_err(mean)=0.4154
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.27s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.27s/it]
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "bits": 2,
+ "group": 32,
+ "method": "gptq",
+ "calib": "selfgen:runs/C_fp1.7b_calib/gen.jsonl.gz",
+ "nsamples": 128,
+ "seqlen": 2048,
+ "no_actorder": false,
+ "no_mse": false,
+ "out": "models/q1.7b_w2g32_sg",
+ "weight_bytes": 1073989632.0,
+ "quant_seconds": 177.99954748153687,
+ "fp_bytes": 3441149952,
+ "mean_rel_err": 0.44920704346530294
+}

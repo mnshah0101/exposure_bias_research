@@ -1,0 +1,20 @@
+{
+ "model": "models/q1.7b_w2g32_sg",
+ "data": "data/aime.jsonl",
+ "out": "runs/P5_R5mix_aime",
+ "n": 4,
+ "max_tokens": 16384,
+ "seed": 0,
+ "limit": null,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "2048,4096,8192",
+ "lora": "models/lora_R5mix",
+ "lora_rank": 64,
+ "gpu_mem": 0.15,
+ "shard": null,
+ "gen_seconds": 4844.273681879044,
+ "gen_tokens": 3774446,
+ "tok_per_s": 779.1562260652316
+}

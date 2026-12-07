@@ -1,0 +1,54 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   7%|▋         | 26/398 [00:00<00:01, 257.20it/s]Loading weights:  20%|██        | 80/398 [00:00<00:00, 419.01it/s]Loading weights:  32%|███▏      | 128/398 [00:00<00:00, 383.83it/s]Loading weights:  51%|█████     | 202/398 [00:00<00:00, 507.71it/s]Loading weights:  64%|██████▍   | 255/398 [00:00<00:00, 494.27it/s]Loading weights:  78%|███████▊  | 312/398 [00:00<00:00, 512.73it/s]Loading weights:  91%|█████████▏| 364/398 [00:00<00:00, 494.27it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 484.71it/s]
+layer 0 done 6.1s  rel_err(mean)=0.1459
+layer 1 done 4.7s  rel_err(mean)=0.1536
+layer 2 done 4.7s  rel_err(mean)=0.1493
+layer 3 done 4.7s  rel_err(mean)=0.1506
+layer 4 done 4.7s  rel_err(mean)=0.1419
+layer 5 done 4.7s  rel_err(mean)=0.1396
+layer 6 done 4.7s  rel_err(mean)=0.1555
+layer 7 done 4.7s  rel_err(mean)=0.1366
+layer 8 done 4.7s  rel_err(mean)=0.1264
+layer 9 done 4.7s  rel_err(mean)=0.1305
+layer 10 done 4.7s  rel_err(mean)=0.1284
+layer 11 done 4.7s  rel_err(mean)=0.1297
+layer 12 done 4.7s  rel_err(mean)=0.1316
+layer 13 done 4.7s  rel_err(mean)=0.1318
+layer 14 done 4.7s  rel_err(mean)=0.1296
+layer 15 done 4.7s  rel_err(mean)=0.1298
+layer 16 done 4.7s  rel_err(mean)=0.1262
+layer 17 done 4.7s  rel_err(mean)=0.1293
+layer 18 done 4.7s  rel_err(mean)=0.1302
+layer 19 done 4.7s  rel_err(mean)=0.1316
+layer 20 done 4.7s  rel_err(mean)=0.1294
+layer 21 done 4.7s  rel_err(mean)=0.1286
+layer 22 done 4.7s  rel_err(mean)=0.1322
+layer 23 done 4.7s  rel_err(mean)=0.1318
+layer 24 done 4.7s  rel_err(mean)=0.1363
+layer 25 done 4.7s  rel_err(mean)=0.1296
+layer 26 done 4.7s  rel_err(mean)=0.1306
+layer 27 done 4.7s  rel_err(mean)=0.1306
+layer 28 done 4.7s  rel_err(mean)=0.1314
+layer 29 done 4.7s  rel_err(mean)=0.1367
+layer 30 done 4.7s  rel_err(mean)=0.1303
+layer 31 done 4.7s  rel_err(mean)=0.1345
+layer 32 done 4.7s  rel_err(mean)=0.1350
+layer 33 done 4.7s  rel_err(mean)=0.1424
+layer 34 done 4.7s  rel_err(mean)=0.1336
+layer 35 done 4.7s  rel_err(mean)=0.1260
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:07<00:00,  7.01s/it]Writing model shards: 100%|██████████| 1/1 [00:07<00:00,  7.01s/it]
+{
+ "model": "Qwen/Qwen3-4B",
+ "bits": 4,
+ "group": 128,
+ "method": "gptq",
+ "calib": "selfgen:runs/C_fp4b_calib/gen.jsonl.gz",
+ "nsamples": 128,
+ "seqlen": 2048,
+ "no_actorder": false,
+ "no_mse": false,
+ "out": "models/q4b_w4g128_sg",
+ "weight_bytes": 2665925632.0,
+ "quant_seconds": 177.0624704360962,
+ "fp_bytes": 8044936192,
+ "mean_rel_err": 0.1346314674805081
+}

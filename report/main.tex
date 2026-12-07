@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{multirow}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\dstar}{D$^\star$}
+\newcommand{\gbt}{GB$\cdot$tok}
+
+\title{Repairing Low-Bit Reasoning Models with Training, Not Runtime Workarounds}
+
+\author{Vasili Fovos \quad Matthew Erickson \quad Moksh Shah \quad Jason Chen \\
+Video presentation: \texttt{\todo{link}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At 2 bits per weight, reasoning models fall into repetition loops and endless chains of thought. They write so many extra tokens that the savings from quantization vanish. The standard remedy detects a loop at runtime and hands the problem to the full-precision (FP) model. We ask whether a small LoRA adapter, trained in about an hour on one GPU, can repair the quantized model instead. On Qwen3-1.7B, repair lifts the 2-bit model from 40.9\% to 81.9\% on GSM8K and from 17.1\% to 59.7\% on MATH-500. That beats the loop-detect fallback by 12.7--30 points at lower compute. Comparing against the right baseline changes the conclusion, though. Under a memory-bandwidth cost model, an FP model run with a small thinking budget dominates both the fallback and every 2-bit model, repaired or not. The best model at most budgets is a 4-bit one, and repair still improves it: on MATH-500, repaired 4-bit sits on top of the accuracy--compute frontier everywhere below FP-level compute, with a paired gain of +2.0 points. Repair's gains shrink with bit width (+42.6 at 2 bits, +7.3 at 3 bits, +2.0 at 4 bits on MATH-500). Along the way we show that calibration data alone decides whether a 2-bit thinking model collapses, that the standard loop detector flags 21.5\% of correct FP traces, and that repair reduces loops by changing which states the model visits rather than by matching the teacher more closely per token.
+\end{abstract}
+
+\section{Introduction}
+Reasoning models solve math problems by writing long chains of thought, so their serving cost is dominated by decoding. Decoding is memory-bandwidth bound: each generated token reads every weight once. Storing weights in 2 bits instead of 16 should therefore make each token about 3$\times$ cheaper. But quantization errors compound over thousands of tokens. \citet{alimaskina2026extreme} show that 2-bit reasoning models loop, exhaust their token budgets and fail to close their reasoning, so they end up no faster than the FP model. Their remedy is a runtime fallback: detect repetition and restart in FP. That requires keeping the FP model in memory, which defeats much of the purpose.
+
+We ask whether \emph{training} can do better than this runtime workaround. Prior training-based recovery for low-bit reasoning relies on full-parameter quantization-aware training costing hundreds of GPU-hours \citep{lv2026makes,chen2026train}. We restrict ourselves to a rank-64 LoRA adapter \citep{hu2022lora} on frozen quantized weights, trained on one GPU in 1--3 hours. We compare off-policy distillation, on-policy distillation, GRPO, and \emph{rescue distillation}, which turns the fallback's own outputs into training data. Every method is judged on an accuracy-vs-compute curve, with compute counted as generated tokens $\times$ bytes of weights read.
+
+Our main findings:
+\textbf{(1)} Repair beats the fallback decisively (\S\ref{sec:main}).
+\textbf{(2)} The fallback was never a strong baseline. An FP model forced to answer after a short thinking budget \citep{muennighoff2025s1} dominates it, and it dominates every 2-bit model too (\S\ref{sec:frontier}). This matches k-bit inference scaling laws \citep{dettmers2023kbit} and extends them to long-trace reasoning under budget control.
+\textbf{(3)} 4 bits is the best bit width for reasoning under budget control, consistent with \citet{dettmers2023kbit}. Repair's gain shrinks as bits increase but stays significant at 4 bits on MATH-500 (+2.0, paired 95\% CI [0.4, 3.7]). That makes repaired 4-bit the best model at every compute level below what FP needs.
+\textbf{(4)} Mechanistically, loops are absorbing states the FP teacher also endorses once inside them. Repair works by changing \emph{where} the model goes, not by lowering its per-token divergence from the teacher (\S\ref{sec:diag}).
+
+\section{Related Work}
+\paragraph{Low-bit LLMs and reasoning.} GPTQ \citep{frantar2023gptq}, AQLM \citep{egiazarian2024aqlm} and QTIP \citep{tseng2024qtip} push weight quantization to 2--3 bits. Quantization hurts reasoning more than standard benchmarks suggest \citep{liu2025quantization}, and at 2 bits it causes process-level failures \citep{alimaskina2026extreme}. \citet{dettmers2023kbit} find 4 bits to be bit-optimal for zero-shot accuracy. We ask the same question for long-trace reasoning, where generation length is itself a cost.
+\paragraph{Training-based recovery.} QLoRA \citep{dettmers2023qlora}, LoftQ \citep{li2024loftq} and EfficientQAT \citep{chen2024efficientqat} adapt quantized models for task quality. For reasoning, \citet{lv2026makes} combine distillation with GRPO \citep{shao2024deepseekmath} under full QAT, and show that RL needs a distillation cold start. \citet{chen2026train} attribute loops to exposure bias and recover them with on-policy distillation after about 800 GPU-hours of QAT. We use only a LoRA adapter, measure loops directly, and compare at serving-compute parity.
+\paragraph{Loops, exposure bias and on-policy distillation.} Repetition is self-reinforcing \citep{holtzman2020curious,welleck2020unlikelihood,xu2022learning}. \citet{pipis2025wait} argue that reasoning loops come from imperfect learning. In two worked examples, they show that a teacher continuing from a student's pre-loop prefix escapes, while a teacher started from inside the loop loops too. We quantify this across 1{,}291 loop onsets of a quantized model. On-policy distillation \citep{agarwal2024gkd,gu2024minillm} targets exposure bias \citep{bengio2015scheduled,ross2011dagger}, but is known to inflate length \citep{yang2026eos}. We observe the same effect.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig1_dial.pdf}
+\caption{Calibration data decides whether a quantized thinking model collapses (Qwen3-1.7B, GPTQ, 200 GSM8K-test problems, 16k budget). With WikiText calibration, 2-bit models produce degenerate output. Calibrating on the FP model's own reasoning traces gives a degraded but working 2-bit model and a much better 3-bit one.}
+\label{fig:calib}
+\end{figure*}
+
+\section{Setup}\label{sec:setup}
+\paragraph{Models.} Qwen3-1.7B \citep{qwen3} in thinking mode, quantized with our GPTQ implementation (act-order, MSE-searched asymmetric scales). We use 2-bit with group size 32, and 3- and 4-bit with group size 128. The tied embedding/LM head stays in 16 bits. Weight footprints are 1.07 / 1.18 / 1.35\,GB, against 3.44\,GB for FP. We simulate quantization by dequantizing to bf16, which reproduces the quantized forward pass, and serve with vLLM \citep{kwon2023vllm}.
+\paragraph{Calibration decides collapse.} With standard WikiText calibration, every 2-bit configuration collapses on chat prompts: GSM8K accuracy is 0\% and output degenerates to ``1111\ldots''. This happens even though WikiText perplexity looks reasonable (25.3 vs.\ 15.6 for FP). The same holds at 8B (0.5\%). Calibrating on 400 of the FP model's own chat-formatted reasoning traces (\emph{selfgen}) moves the same quantizer into a degraded but functional regime (Fig.~\ref{fig:calib}): 37.5\% on GSM8K at 2 bits instead of collapse, while 3-bit accuracy rises from 71\% to 87.5\% and its loop rate falls from 30\% to 7\%. All models below use selfgen calibration.
+\paragraph{Evaluation and loop detection.} GSM8K-test \citep{cobbe2021gsm8k} (1{,}319 problems, one sample) and MATH-500 \citep{hendrycks2021math,lightman2024verify} (three samples) use T=0.6, top-p 0.95 and top-k 20, with a 16k cap for quantized models and 32k for FP. \emph{Budget forcing}: for each budget $B\in\{0,64,\ldots,8192\}$ we truncate the trace at $B$ thinking tokens, append Qwen's thinking-budget phrase, and let the model answer. All development and method selection used 400 held-out problems from the training split (\emph{dev}). The loop detector of \citet{alimaskina2026extreme} (a 20-gram repeated $\geq$4 times within 1024 tokens) flags 21.5\% of correct, terminating FP traces. We calibrate \dstar{} (a 32-gram repeated $\geq$6 times within 1024 tokens), which has 0\% false positives on FP and 97.5\% recall on runaway quantized traces.
+\paragraph{Compute.} Cost per problem is the sum of generated tokens $\times$ bytes of weights read per token, plus the LoRA weights (0.14\,GB) where used. Fallback costs count both models. This bandwidth proxy, if anything, favors long 2-bit traces, because it ignores KV-cache traffic.
+\paragraph{Baselines.} (i) FP with budget forcing. (ii) The loop-detect fallback in two variants. \emph{Commit} \citep{alimaskina2026extreme}: when \dstar{} fires, commit to an answer already written, else restart in FP. \emph{Always-FP}: always restart. A third variant, where FP continues from the loop onset, matches the restart variants: 69.2\% vs.\ 70.8\% on dev.
+
+\section{Repair Methods}
+All repairs train a rank-64 LoRA on all linear layers of the frozen quantized model. The training data are GSM8K/MATH training problems disjoint from every evaluation set.
+\textbf{SFT} distills 2.2k correct, closed, loop-free FP traces (hard labels; KD with soft labels gives the same results).
+\textbf{OPD} samples from the student and minimizes full-vocabulary reverse KL to the FP teacher at every visited position \citep{agarwal2024gkd}. Rollouts stop 256 tokens after \dstar{} fires, because 62\% of the 2-bit model's tokens come after loop onset.
+\textbf{GRPO} \citep{shao2024deepseekmath} uses the reward $\mathbb{1}[\text{correct}]+0.1\cdot\mathbb{1}[\text{closed}]-0.5\cdot\mathbb{1}[\text{loop}]-0.1\cdot\text{len}/8192$, starting either from the base model or from SFT.
+\textbf{Rescue distillation} runs the fallback \emph{offline} on 2{,}000 training problems. Wherever the student's trace loops (or runs away), the FP teacher continues from the student's own prefix, truncated at the loop onset. We then SFT only on the teacher's continuation tokens. This is DAgger-style supervision \citep{ross2011dagger} at exactly the states the student reaches; \emph{Rescue-mix} adds the SFT traces.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{GSM8K-test} & \multicolumn{3}{c}{MATH-500}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model (weights) & Acc.\ (\%) & Loop (\%) & k\gbt{} & Acc.\ (\%) & Loop (\%) & k\gbt{} \\
+\midrule
+FP16 (3.44\,GB) & 90.4 & 1 & 7.9 & 91.0 & 3 & 20.1 \\
+\midrule
+2-bit (1.07\,GB) & 40.9 & 50 & 7.4 & 17.1 & 75 & 13.5 \\
+\quad + fallback, commit & 51.9 & -- & 4.9 & 47.0 & -- & 12.8 \\
+\quad + fallback, always FP & 75.4 & -- & 7.9 & 81.1 & -- & 21.8 \\
+\quad + SFT & 76.5 & 17 & 4.1 & 51.4 & 33 & 11.3 \\
+\quad + Rescue-mix & \textbf{81.9} & 10 & 3.5 & \textbf{59.7} & 19 & 10.5 \\
+\quad + SFT$\rightarrow$GRPO & 75.9 & 3 & \textbf{1.8} & 52.9 & 17 & 8.1 \\
+\midrule
+3-bit (1.18\,GB) & 85.0 & 5 & 2.6 & 73.9 & 14 & 7.4 \\
+\quad + SFT & \textbf{87.6} & 7 & 3.2 & \textbf{81.3} & 8 & 8.2 \\
+\midrule
+4-bit (1.35\,GB) & 89.4 & 1 & 3.6 & 85.3 & 3 & 8.2 \\
+\quad + SFT & \textbf{89.5} & 3 & 3.5 & \textbf{87.3} & 4 & 8.2 \\
+\bottomrule
+\end{tabular}
+\caption{Test results at full budget (95\% bootstrap CIs are $\pm$1--2.5 points). k\gbt{}: thousands of GB$\times$tokens per problem. On the same problems, Rescue-mix beats the commit fallback by +30.0 points on GSM8K (paired 95\% CI [27.1, 33.0]) and +12.7 [8.4, 17.0] on MATH-500, at lower compute.}
+\label{tab:main}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_frontier.pdf}
+\caption{Accuracy vs.\ compute under budget forcing (points: thinking budgets $0$--$8$k and full). Budget-forced FP dominates both fallback variants and every 2-bit model. 4-bit models (green) own the frontier below FP-level compute. Repair (solid vs.\ dashed/dotted) helps most at 2 bits and least at 4 bits.}
+\label{fig:frontier}
+\end{figure*}
+
+\section{Results}\label{sec:results}
+\subsection{Training beats the runtime fallback}\label{sec:main}
+Table~\ref{tab:main} shows the main comparison. Rescue-mix lifts the 2-bit model by +41 points on GSM8K and +42.6 on MATH-500. It beats the commit fallback by +30.0 and +12.7 points while using 28\% and 18\% less compute. It also beats the always-FP fallback on GSM8K at less than half its compute. Rescue data adds +5.4 (GSM8K) and +8.3 (MATH-500) points over SFT on FP traces alone. Following GRPO with the length/closure reward after SFT halves generation length: GSM8K needs 1.8k \gbt{}, the cheapest of any 2-bit model, with only 3\% loops. The repair cannot rescue competition math, though. The 2-bit model scores 0\% on AIME'24/'25 before repair and 0.8\% after (1-epoch Rescue-mix), against 40.8\% for FP.
+
+\paragraph{Which repair?} On dev (Table~\ref{tab:dev}), the methods differ at one epoch, but once trained to convergence they land within one confidence interval (59--62\%). Training to convergence matters more than the data source or on- versus off-policy training. The methods differ in \emph{how} they fail (Fig.~\ref{fig:failure}). All distillation variants convert most loops into \emph{budget exhaustion}: non-repeating reasoning that never stops. Off-policy SFT leaves the most loops (18\%). OPD removes the most (9\%), but has the most exhaustion (23\%), consistent with known length inflation in OPD \citep{yang2026eos}. GRPO's length reward teaches the model to stop: exhaustion falls to 15\% and closure rises to 86\% (after 1-epoch SFT), and budget forcing no longer adds accuracy. The price is earlier commitment to wrong answers (closed-wrong rises from 9\% to 18\%), so accuracy stays flat while length falls by a quarter. GRPO started from the base model collapses to short, mostly wrong answers (889 tokens, 34.5\%), which confirms the need for a distillation cold start \citep{lv2026makes}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Method (dev, 2-bit) & 1 epoch & converged & Loop \\
+\midrule
+2-bit base & \multicolumn{2}{c}{27.0} & 58.5 \\
+fallback (commit) & \multicolumn{2}{c}{49.0} & -- \\
+SFT & 49.5 & 59.0 & 17.5 \\
+Rescue & 54.2 & 61.0 & 11.2 \\
+Rescue-mix & 56.0 & \textbf{62.0} & 11.2 \\
+OPD (step 20 / 60) & 51.5$^\dagger$ & 60.0 & 9.2 \\
+GRPO from base & 33.0$^\dagger$ & 34.5$^\dagger$ & 3.0 \\
+SFT$\rightarrow$GRPO & 55.0 & 61.5 & 8.0 \\
+\bottomrule
+\end{tabular}
+\caption{Repair methods on dev (400 problems, 8k cap; CIs about $\pm$5). $^\dagger$200-problem subset. Loop rates are for the converged models. Three seeds of converged SFT: 59.0 / 58.8 / 58.8.}
+\label{tab:dev}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig_failure_dev.pdf}
+\caption{Outcome of each dev trace. Distillation turns loops into budget exhaustion. GRPO turns exhaustion into (sometimes wrong) committed answers. 3-bit rarely loops.}
+\label{fig:failure}
+\end{figure}
+
+\subsection{The real bar: budget-forced FP}\label{sec:frontier}
+The fallback is never competitive with simply running FP (Fig.~\ref{fig:frontier}). Without the commit rule it costs as much as FP and is less accurate. The commit rule makes it cheap, but it commits to pre-loop answers that are often wrong. The comparison that matters is budget-forced FP: Qwen3-1.7B keeps 81\% on GSM8K with \emph{no} thinking at 0.95k \gbt{}. Every 2-bit point, repaired or not, lies below the FP curve wherever FP can operate. 4-bit models own the frontier on both benchmarks, from under 1k \gbt{} up to the point where only full FP is more accurate. On MATH-500, 4-bit beats budget-forced FP by 4.7 points while using less compute (82.4\% at 6.8k vs.\ 77.7\% at 8.4k). Repaired 3-bit also beats FP in that range (81.3\% at 8.2k) but always sits below 4-bit. Repair helps most where the quantized model is most broken: on MATH-500, paired gains are +42.6 points at 2 bits, +7.3 [4.9, 9.8] at 3 bits and +2.0 [0.4, 3.7] at 4 bits. On GSM8K, 4-bit is already near FP and repair adds nothing (+0.2 [$-$1.3, 1.4]). Even a near-lossless 4-bit model still benefits from repair on harder problems, and the cost is a 0.14\,GB adapter.
+
+\subsection{Why do quantized models loop?}\label{sec:diag}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_diag.pdf}
+\caption{(a) Per-token KL between the 2-bit student and the FP teacher, along teacher- and student-generated traces. (b) Around loop onset on student traces.}
+\label{fig:diag}
+\end{figure}
+Exposure-bias accounts \citep{chen2026train} suggest that divergence from the teacher should grow along the student's own trajectories. We find the opposite pointwise (Fig.~\ref{fig:diag}a). Per-token KL is lower on student traces (0.30 vs.\ 0.72) and falls with position. Around loop onset (Fig.~\ref{fig:diag}b), the teacher's surprisal at the student's tokens \emph{falls} as the loop forms. Inside a loop, the FP teacher endorses the repetition too, an in-context copying basin \citep{xu2022learning}. Yet placed at the loop onset, the teacher escapes: its continuations are correct 76.6\% of the time across 1{,}291 rescue points, which quantifies the qualitative observation of \citet{pipis2025wait}. After repair, per-token KL on the student's own traces is unchanged (0.31 for KD, 0.33 for OPD) even though loops fall 4--10$\times$. Repair acts on which states the model visits, not on local agreement with the teacher. This is also why per-token signal inside loops is nearly worthless, and why early-stopping on-policy rollouts at loop onset loses little.
+
+\section{Conclusion, Limitations and Future Work}
+A cheap LoRA repair beats the runtime fallback that the low-bit reasoning literature relies on, by 13--30 points at lower compute, and removes most loops. Measured against a budget-forced FP model, which is the baseline that should have been used, 2-bit models are not worth deploying at 1.7B even after repair. The best deployment is 4-bit with budget forcing, and a cheap repair adds a further significant gain on hard problems. Calibrating on the model's own reasoning traces and measuring against budget-forced FP are both cheap, and we recommend them as defaults for future low-bit reasoning work.
+\textbf{Limitations.} We study one model family at one scale (1.7B; 2-bit 8B barely loops, and at 4.35\,GB it is larger than FP 1.7B because of its 16-bit embeddings). Quantization is simulated and cost is a bandwidth proxy, not measured wall-clock. Dev and test results use one or three samples. The 16-bit tied embedding dominates the footprint at this scale, so quantizing it would change the bytes axis. Some method comparisons are within confidence intervals, although seed variation is small (three seeds of 2-bit SFT: 59.0, 58.8, 58.8 on dev).
+\textbf{Future work.} Quantizing the LM head; real low-bit kernels; repair at larger scales, where 2-bit may cross the frontier; and objectives that teach termination directly, such as a sequence-level stop reward inside OPD.
+
+\bibliography{refs}
+
+\appendix
+\section{Experimental details}\label{app:details}
+\textbf{Training.} LoRA r=64, $\alpha$=128, all 7 projection types, AdamW, lr $10^{-4}$ (SFT), $5\cdot10^{-5}$ (OPD) or $1$--$2\cdot10^{-5}$ (GRPO), cosine schedule, 64k-token batches. On-policy runs use 32 (OPD) or 64 (GRPO) rollouts per step with an 8k cap. Wall-clock on one B300, shared with other jobs: SFT, 15 minutes per epoch; OPD/GRPO, 2.5--5 minutes per step. \textbf{Data.} 2.5k FP teacher traces on GSM8K/MATH-train (90\% correct, 2.2k kept after filtering); rescue data are 1{,}893 continuations from 1{,}291 rescue points. \textbf{Loop-detector sweep}, \textbf{per-budget numbers} and \textbf{failure-mode breakdowns}: \todo{tables}.
+
+\end{document}

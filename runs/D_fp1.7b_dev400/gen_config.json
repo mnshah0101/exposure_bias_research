@@ -1,0 +1,19 @@
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "data": "data/dev400.jsonl",
+ "out": "runs/D_fp1.7b_dev400",
+ "n": 1,
+ "max_tokens": 8192,
+ "seed": 0,
+ "limit": null,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "0,64,128,256,512,1024,2048,4096",
+ "lora": null,
+ "lora_rank": 64,
+ "gpu_mem": 0.2,
+ "gen_seconds": 493.47602677345276,
+ "gen_tokens": 1355982,
+ "tok_per_s": 2747.8173739582903
+}

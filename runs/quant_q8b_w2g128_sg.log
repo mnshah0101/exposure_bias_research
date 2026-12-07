@@ -1,0 +1,54 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   1%|          | 2/399 [00:00<00:41,  9.46it/s]Loading weights:   7%|▋         | 27/399 [00:00<00:03, 106.31it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:01, 179.23it/s]Loading weights:  20%|██        | 81/399 [00:00<00:01, 167.71it/s]Loading weights:  31%|███       | 124/399 [00:00<00:01, 215.49it/s]Loading weights:  39%|███▉      | 157/399 [00:00<00:01, 233.84it/s]Loading weights:  48%|████▊     | 192/399 [00:00<00:00, 251.34it/s]Loading weights:  59%|█████▉    | 235/399 [00:01<00:00, 283.19it/s]Loading weights:  67%|██████▋   | 269/399 [00:01<00:00, 290.63it/s]Loading weights:  75%|███████▍  | 299/399 [00:01<00:00, 278.91it/s]Loading weights:  82%|████████▏ | 328/399 [00:01<00:00, 259.67it/s]Loading weights:  91%|█████████ | 362/399 [00:01<00:00, 274.51it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 244.04it/s]
+layer 0 done 38.8s  rel_err(mean)=0.5839
+layer 1 done 17.7s  rel_err(mean)=0.6081
+layer 2 done 18.2s  rel_err(mean)=0.5877
+layer 3 done 18.6s  rel_err(mean)=0.5895
+layer 4 done 17.3s  rel_err(mean)=0.5477
+layer 5 done 16.9s  rel_err(mean)=0.5510
+layer 6 done 17.2s  rel_err(mean)=0.5379
+layer 7 done 17.5s  rel_err(mean)=0.5611
+layer 8 done 17.3s  rel_err(mean)=0.4916
+layer 9 done 46.6s  rel_err(mean)=0.4987
+layer 10 done 16.6s  rel_err(mean)=0.4837
+layer 11 done 16.3s  rel_err(mean)=0.4869
+layer 12 done 33.4s  rel_err(mean)=0.4939
+layer 13 done 18.8s  rel_err(mean)=0.5004
+layer 14 done 19.8s  rel_err(mean)=0.4869
+layer 15 done 19.7s  rel_err(mean)=0.4894
+layer 16 done 18.3s  rel_err(mean)=0.4899
+layer 17 done 17.5s  rel_err(mean)=0.4887
+layer 18 done 17.5s  rel_err(mean)=0.4883
+layer 19 done 18.0s  rel_err(mean)=0.4882
+layer 20 done 18.4s  rel_err(mean)=0.4861
+layer 21 done 51.0s  rel_err(mean)=0.4821
+layer 22 done 17.2s  rel_err(mean)=0.4881
+layer 23 done 20.4s  rel_err(mean)=0.4888
+layer 24 done 37.0s  rel_err(mean)=0.5007
+layer 25 done 18.3s  rel_err(mean)=0.4867
+layer 26 done 19.2s  rel_err(mean)=0.4911
+layer 27 done 19.0s  rel_err(mean)=0.4901
+layer 28 done 18.1s  rel_err(mean)=0.4957
+layer 29 done 17.6s  rel_err(mean)=0.5154
+layer 30 done 16.4s  rel_err(mean)=0.4928
+layer 31 done 17.5s  rel_err(mean)=0.5065
+layer 32 done 47.7s  rel_err(mean)=0.5083
+layer 33 done 16.4s  rel_err(mean)=0.5316
+layer 34 done 30.5s  rel_err(mean)=0.4987
+layer 35 done 13.8s  rel_err(mean)=0.4744
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:14<00:00, 14.92s/it]Writing model shards: 100%|██████████| 1/1 [00:14<00:00, 14.92s/it]
+{
+ "model": "Qwen/Qwen3-8B",
+ "bits": 2,
+ "group": 128,
+ "method": "gptq",
+ "calib": "selfgen:runs/C_fp8b_calib/gen.jsonl.gz",
+ "nsamples": 128,
+ "seqlen": 2048,
+ "no_actorder": false,
+ "no_mse": false,
+ "out": "models/q8b_w2g128_sg",
+ "weight_bytes": 4348471296.0,
+ "quant_seconds": 815.8391122817993,
+ "fp_bytes": 16381470720,
+ "mean_rel_err": 0.5108621727143016
+}

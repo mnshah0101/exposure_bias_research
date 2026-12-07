@@ -1,0 +1,19 @@
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "data": "data/gsm8k_test.jsonl",
+ "out": "runs/P2_fp1.7b_gsm8k",
+ "n": 1,
+ "max_tokens": 32768,
+ "seed": 0,
+ "limit": null,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "2048,4096,8192,16384",
+ "lora": null,
+ "lora_rank": 64,
+ "gpu_mem": 0.2,
+ "gen_seconds": 1176.6170275211334,
+ "gen_tokens": 3039498,
+ "tok_per_s": 2583.251753889315
+}

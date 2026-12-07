@@ -1,0 +1,9 @@
+artifact_location: file:///home/moksh/moksh/work/q2r/mlruns/214461847384112550
+creation_time: 1796577151486
+effective_trace_archival_retention: null
+experiment_id: '214461847384112550'
+last_update_time: 1796577151486
+lifecycle_stage: active
+name: q2r-train
+trace_location: null
+workspace: default

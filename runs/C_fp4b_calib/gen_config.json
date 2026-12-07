@@ -1,0 +1,19 @@
+{
+ "model": "Qwen/Qwen3-4B",
+ "data": "data/train_mix4k.jsonl",
+ "out": "runs/C_fp4b_calib",
+ "n": 1,
+ "max_tokens": 4096,
+ "seed": 0,
+ "limit": 400,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "",
+ "lora": null,
+ "lora_rank": 64,
+ "gpu_mem": 0.2,
+ "gen_seconds": 137.1636357307434,
+ "gen_tokens": 1038121,
+ "tok_per_s": 7568.485586353694
+}

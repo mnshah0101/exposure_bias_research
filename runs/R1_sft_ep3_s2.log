@@ -1,0 +1,40 @@
+examples {'total': 2500, 'kept': 2220} 2220
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 53/310 [00:00<00:00, 515.98it/s]Loading weights:  45%|████▍     | 138/310 [00:00<00:00, 708.06it/s]Loading weights:  73%|███████▎  | 225/310 [00:00<00:00, 778.53it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 786.08it/s]
+2026/12/07 08:40:59 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at /home/moksh/moksh/work/q2r/.venv/lib/python3.12/site-packages/mlflow/assistant/skills/mlflow-trace-instrumentation/SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/home/moksh/moksh/work/q2r/src/sft.py:174: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  acc[k] += float(out.get(k, 0))
+trainable params: 69,730,304 || all params: 1,790,305,280 || trainable%: 3.8949
+1 303 {'train/loss': 0.6701, 'train/grad_norm': 3.8014, 'train/lr': 0.0, 'train/tokens': 50939, 'train/tok_per_s': 3776.5149}
+10 303 {'train/loss': 0.4395, 'train/grad_norm': 0.4798, 'train/lr': 0.0001, 'train/tokens': 590492, 'train/tok_per_s': 4158.8859}
+20 303 {'train/loss': 0.386, 'train/grad_norm': 0.2567, 'train/lr': 0.0001, 'train/tokens': 1195251, 'train/tok_per_s': 4261.4154}
+30 303 {'train/loss': 0.3401, 'train/grad_norm': 0.2124, 'train/lr': 0.0001, 'train/tokens': 1772629, 'train/tok_per_s': 4313.6325}
+40 303 {'train/loss': 0.387, 'train/grad_norm': 0.2157, 'train/lr': 0.0001, 'train/tokens': 2380544, 'train/tok_per_s': 4174.9263}
+50 303 {'train/loss': 0.3223, 'train/grad_norm': 0.1926, 'train/lr': 0.0001, 'train/tokens': 2986102, 'train/tok_per_s': 4139.9637}
+60 303 {'train/loss': 0.352, 'train/grad_norm': 0.204, 'train/lr': 0.0001, 'train/tokens': 3592982, 'train/tok_per_s': 4128.633}
+70 303 {'train/loss': 0.3394, 'train/grad_norm': 0.189, 'train/lr': 0.0001, 'train/tokens': 4209253, 'train/tok_per_s': 4041.3273}
+80 303 {'train/loss': 0.3174, 'train/grad_norm': 0.1725, 'train/lr': 0.0001, 'train/tokens': 4808696, 'train/tok_per_s': 4039.1527}
+90 303 {'train/loss': 0.3284, 'train/grad_norm': 0.2007, 'train/lr': 0.0001, 'train/tokens': 5421597, 'train/tok_per_s': 4014.758}
+100 303 {'train/loss': 0.3005, 'train/grad_norm': 0.1797, 'train/lr': 0.0001, 'train/tokens': 6027815, 'train/tok_per_s': 4044.5564}
+110 303 {'train/loss': 0.2729, 'train/grad_norm': 0.1842, 'train/lr': 0.0001, 'train/tokens': 6616143, 'train/tok_per_s': 4044.5213}
+120 303 {'train/loss': 0.2563, 'train/grad_norm': 0.2661, 'train/lr': 0.0001, 'train/tokens': 7220215, 'train/tok_per_s': 4033.4648}
+130 303 {'train/loss': 0.2591, 'train/grad_norm': 0.1834, 'train/lr': 0.0001, 'train/tokens': 7800085, 'train/tok_per_s': 4034.1899}
+140 303 {'train/loss': 0.2589, 'train/grad_norm': 0.1708, 'train/lr': 0.0001, 'train/tokens': 8404412, 'train/tok_per_s': 3993.9282}
+150 303 {'train/loss': 0.2869, 'train/grad_norm': 0.174, 'train/lr': 0.0001, 'train/tokens': 9012417, 'train/tok_per_s': 3969.8346}
+160 303 {'train/loss': 0.2803, 'train/grad_norm': 0.1759, 'train/lr': 0.0, 'train/tokens': 9625222, 'train/tok_per_s': 3946.7565}
+170 303 {'train/loss': 0.3193, 'train/grad_norm': 0.1918, 'train/lr': 0.0, 'train/tokens': 10236043, 'train/tok_per_s': 3890.4375}
+180 303 {'train/loss': 0.2893, 'train/grad_norm': 0.1798, 'train/lr': 0.0, 'train/tokens': 10833429, 'train/tok_per_s': 3869.458}
+190 303 {'train/loss': 0.2416, 'train/grad_norm': 0.197, 'train/lr': 0.0, 'train/tokens': 11446048, 'train/tok_per_s': 3846.6603}
+200 303 {'train/loss': 0.2401, 'train/grad_norm': 0.1687, 'train/lr': 0.0, 'train/tokens': 12055704, 'train/tok_per_s': 3831.194}
+210 303 {'train/loss': 0.229, 'train/grad_norm': 0.2012, 'train/lr': 0.0, 'train/tokens': 12642811, 'train/tok_per_s': 3833.4641}
+220 303 {'train/loss': 0.2776, 'train/grad_norm': 0.1898, 'train/lr': 0.0, 'train/tokens': 13248224, 'train/tok_per_s': 3837.8129}
+230 303 {'train/loss': 0.2485, 'train/grad_norm': 0.1693, 'train/lr': 0.0, 'train/tokens': 13826742, 'train/tok_per_s': 3848.2071}
+240 303 {'train/loss': 0.2729, 'train/grad_norm': 0.18, 'train/lr': 0.0, 'train/tokens': 14430707, 'train/tok_per_s': 3831.4604}
+250 303 {'train/loss': 0.2359, 'train/grad_norm': 0.1682, 'train/lr': 0.0, 'train/tokens': 15038052, 'train/tok_per_s': 3822.8488}
+260 303 {'train/loss': 0.2518, 'train/grad_norm': 0.1719, 'train/lr': 0.0, 'train/tokens': 15652677, 'train/tok_per_s': 3819.4457}
+270 303 {'train/loss': 0.2366, 'train/grad_norm': 0.1625, 'train/lr': 0.0, 'train/tokens': 16260290, 'train/tok_per_s': 3796.3766}
+280 303 {'train/loss': 0.2505, 'train/grad_norm': 0.1656, 'train/lr': 0.0, 'train/tokens': 16859487, 'train/tok_per_s': 3785.0643}
+290 303 {'train/loss': 0.2834, 'train/grad_norm': 0.1778, 'train/lr': 0.0, 'train/tokens': 17474549, 'train/tok_per_s': 3776.155}
+300 303 {'train/loss': 0.2737, 'train/grad_norm': 0.1821, 'train/lr': 0.0, 'train/tokens': 18083055, 'train/tok_per_s': 3772.6217}
+done 303 4830.324471473694

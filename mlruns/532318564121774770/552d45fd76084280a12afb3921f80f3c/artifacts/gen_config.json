@@ -1,0 +1,20 @@
+{
+ "model": "models/q1.7b_w2g32_sg",
+ "data": "data/aime.jsonl",
+ "out": "runs/P2_q1.7b_aime",
+ "n": 4,
+ "max_tokens": 16384,
+ "seed": 0,
+ "limit": null,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "2048,4096,8192",
+ "lora": null,
+ "lora_rank": 64,
+ "gpu_mem": 0.15,
+ "shard": null,
+ "gen_seconds": 2201.5698494911194,
+ "gen_tokens": 3811233,
+ "tok_per_s": 1731.1433479528007
+}

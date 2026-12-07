@@ -1,0 +1,56 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   2%|▏         | 8/398 [00:00<00:06, 61.33it/s]Loading weights:  23%|██▎       | 92/398 [00:00<00:00, 457.03it/s]Loading weights:  36%|███▌      | 142/398 [00:00<00:00, 465.20it/s]Loading weights:  48%|████▊     | 191/398 [00:00<00:00, 471.52it/s]Loading weights:  61%|██████    | 243/398 [00:00<00:00, 487.55it/s]Loading weights:  74%|███████▎  | 293/398 [00:00<00:00, 426.48it/s]Loading weights:  91%|█████████▏| 364/398 [00:00<00:00, 493.29it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 468.23it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2518423 > 131072). Running this sequence through the model will result in indexing errors
+layer 0 done 7.1s  rel_err(mean)=0.4855
+layer 1 done 5.8s  rel_err(mean)=0.5254
+layer 2 done 5.8s  rel_err(mean)=0.4971
+layer 3 done 5.8s  rel_err(mean)=0.5026
+layer 4 done 5.7s  rel_err(mean)=0.4804
+layer 5 done 5.8s  rel_err(mean)=0.4680
+layer 6 done 5.7s  rel_err(mean)=0.4782
+layer 7 done 5.7s  rel_err(mean)=0.4571
+layer 8 done 5.7s  rel_err(mean)=0.4359
+layer 9 done 5.7s  rel_err(mean)=0.4517
+layer 10 done 5.7s  rel_err(mean)=0.4450
+layer 11 done 5.7s  rel_err(mean)=0.4435
+layer 12 done 5.7s  rel_err(mean)=0.4479
+layer 13 done 5.7s  rel_err(mean)=0.4554
+layer 14 done 5.7s  rel_err(mean)=0.4499
+layer 15 done 5.7s  rel_err(mean)=0.4536
+layer 16 done 5.7s  rel_err(mean)=0.4449
+layer 17 done 5.7s  rel_err(mean)=0.4518
+layer 18 done 5.7s  rel_err(mean)=0.4554
+layer 19 done 5.7s  rel_err(mean)=0.4587
+layer 20 done 5.7s  rel_err(mean)=0.4597
+layer 21 done 5.7s  rel_err(mean)=0.4569
+layer 22 done 5.7s  rel_err(mean)=0.4636
+layer 23 done 5.7s  rel_err(mean)=0.4673
+layer 24 done 5.7s  rel_err(mean)=0.4836
+layer 25 done 5.7s  rel_err(mean)=0.4644
+layer 26 done 5.7s  rel_err(mean)=0.4640
+layer 27 done 5.8s  rel_err(mean)=0.4639
+layer 28 done 5.7s  rel_err(mean)=0.4678
+layer 29 done 5.7s  rel_err(mean)=0.4863
+layer 30 done 5.7s  rel_err(mean)=0.4604
+layer 31 done 5.7s  rel_err(mean)=0.4721
+layer 32 done 5.7s  rel_err(mean)=0.4672
+layer 33 done 5.7s  rel_err(mean)=0.4912
+layer 34 done 5.7s  rel_err(mean)=0.4611
+layer 35 done 5.7s  rel_err(mean)=0.4439
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:07<00:00,  7.25s/it]Writing model shards: 100%|██████████| 1/1 [00:07<00:00,  7.25s/it]
+{
+ "model": "Qwen/Qwen3-4B",
+ "bits": 2,
+ "group": 64,
+ "method": "gptq",
+ "calib": "wikitext",
+ "nsamples": 128,
+ "seqlen": 2048,
+ "no_actorder": false,
+ "no_mse": false,
+ "out": "models/q4b_w2g64",
+ "weight_bytes": 1814367232.0,
+ "quant_seconds": 224.7350959777832,
+ "fp_bytes": 8044936192,
+ "mean_rel_err": 0.4656045750256569
+}

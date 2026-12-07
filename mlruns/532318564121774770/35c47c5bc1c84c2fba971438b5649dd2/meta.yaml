@@ -1,0 +1,14 @@
+artifact_uri: file:///home/moksh/moksh/work/q2r/mlruns/532318564121774770/35c47c5bc1c84c2fba971438b5649dd2/artifacts
+end_time: 1796594217246
+entry_point_name: ''
+experiment_id: '532318564121774770'
+lifecycle_stage: active
+run_id: 35c47c5bc1c84c2fba971438b5649dd2
+run_name: D_R1kd_dev400
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796594217234
+status: 3
+tags: []
+user_id: moksh

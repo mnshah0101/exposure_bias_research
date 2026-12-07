@@ -1,0 +1,20 @@
+{
+ "model": "models/q1.7b_w2g32_sg",
+ "data": "data/math500.jsonl",
+ "out": "runs/P2_q1.7b_math500",
+ "n": 3,
+ "max_tokens": 16384,
+ "seed": 0,
+ "limit": null,
+ "greedy": false,
+ "rep_penalty": null,
+ "temperature": null,
+ "budgets": "0,256,1024,2048,4096,8192",
+ "lora": null,
+ "lora_rank": 64,
+ "gpu_mem": 0.15,
+ "shard": null,
+ "gen_seconds": 13708.442341566086,
+ "gen_tokens": 18886889,
+ "tok_per_s": 1377.756022851121
+}

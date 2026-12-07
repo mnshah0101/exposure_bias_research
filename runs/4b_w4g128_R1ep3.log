@@ -1,0 +1,11 @@
+examples {'total': 4000, 'kept': 3715} 3715
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   7%|▋         | 26/398 [00:00<00:01, 259.76it/s]Loading weights:  20%|██        | 80/398 [00:00<00:00, 417.28it/s]Loading weights:  33%|███▎      | 131/398 [00:00<00:00, 454.58it/s]Loading weights:  45%|████▍     | 179/398 [00:00<00:00, 461.98it/s]Loading weights:  59%|█████▉    | 234/398 [00:00<00:00, 478.66it/s]Loading weights:  73%|███████▎  | 289/398 [00:00<00:00, 478.74it/s]Loading weights:  87%|████████▋ | 346/398 [00:00<00:00, 502.45it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 480.83it/s]
+2026/12/07 17:30:40 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at /home/moksh/moksh/work/q2r/.venv/lib/python3.12/site-packages/mlflow/assistant/skills/mlflow-trace-instrumentation/SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/home/moksh/moksh/work/q2r/src/sft.py:174: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  acc[k] += float(out.get(k, 0))
+trainable params: 132,120,576 || all params: 4,154,588,672 || trainable%: 3.1801
+1 549 {'train/loss': 0.1701, 'train/grad_norm': 0.2575, 'train/lr': 0.0, 'train/tokens': 54961, 'train/tok_per_s': 1272.718}
+10 549 {'train/loss': 0.1964, 'train/grad_norm': 0.1973, 'train/lr': 0.0001, 'train/tokens': 595106, 'train/tok_per_s': 1652.1554}
+20 549 {'train/loss': 0.1569, 'train/grad_norm': 0.1427, 'train/lr': 0.0001, 'train/tokens': 1204961, 'train/tok_per_s': 1662.1299}
